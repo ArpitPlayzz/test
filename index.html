@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArpitPlayzz Scripts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
+    body { background: #0b0d13; color: #ffffff; min-height: 100vh; }
+    
+    /* Navbar */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 8%; background: #11141d; border-bottom: 1px solid #1e2333;
+    }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #38bdf8; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; margin-left: 20px; font-weight: 600; }
+    .nav-links a:hover { color: #38bdf8; }
+
+    /* Hero & Search */
+    .hero { text-align: center; padding: 50px 20px 30px; }
+    .hero h1 { font-size: 2.4rem; margin-bottom: 10px; }
+    .hero p { color: #94a3b8; margin-bottom: 24px; }
+    #searchBar {
+      width: 100%; max-width: 480px; padding: 12px 18px; border-radius: 10px;
+      border: 1px solid #262d40; background: #131722; color: #fff; font-size: 1rem;
+    }
+
+    /* Script Grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px; padding: 20px 8% 60px;
+    }
+    .card {
+      background: #131722; border: 1px solid #1f2638; border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+    .badge {
+      display: inline-block; background: rgba(34, 197, 94, 0.15); color: #4ade80;
+      font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      width: fit-content; margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .card p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px; }
+    .btn {
+      width: 100%; padding: 11px; border: none; border-radius: 8px;
+      background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff;
+      font-weight: 600; cursor: pointer; font-size: 0.95rem;
+    }
+
+    /* Modal */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      justify-content: center; align-items: center; padding: 20px; z-index: 100;
+    }
+    .modal {
+      background: #131722; border: 1px solid #2a334d; border-radius: 16px;
+      max-width: 460px; width: 100%; padding: 26px; text-align: center;
+    }
+    .modal h2 { margin-bottom: 8px; color: #4ade80; }
+    .code-box {
+      background: #090b10; border: 1px solid #1e2538; border-radius: 8px;
+      padding: 12px; margin: 16px 0; font-family: monospace; font-size: 0.85rem;
+      color: #e2e8f0; word-break: break-all; user-select: all;
+    }
+    .close-btn {
+      margin-top: 10px; background: transparent; border: 1px solid #334155;
+      color: #94a3b8; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">ArpitPlayzz Scripts</div>
+    <div class="nav-links">
+      <a href="#scripts">Scripts</a>
+      <a href="https://youtube.com/@arpitplayzz" target="_blank">YouTube</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Clean, Ad-Free Roblox Scripts</h1>
+    <p>No linkvertise. No popups. Just copy and execute.</p>
+    <input type="text" id="searchBar" placeholder="Search scripts (e.g., Blox Fruits)..." onkeyup="filterScripts()">
+  </section>
+
+  <section class="grid" id="scripts">
+    <div class="card" data-title="blox fruits fruit predictor">
+      <div>
+        <span class="badge">Working</span>
+        <h3>Blox Fruits — Fruit Spin Predictor</h3>
+        <p>Mobile-compatible GUI with TweenService animations, spin prediction, and gifting toggles.</p>
+      </div>
+      <button class="btn" onclick="openModal('Blox Fruits — Fruit Spin Predictor', 'loadstring(game:HttpGet(&quot;https://pastefy.app/YOUR_ID/raw&quot;))()')">Get Script</button>
+    </div>
+  </section>
+
+  <!-- Script Modal -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h2>Script unlocked!</h2>
+      <p id="modalTitle" style="color:#94a3b8; font-size:0.9rem;"></p>
+      <div class="code-box" id="scriptCode"></div>
+      <button class="btn" id="copyBtn" onclick="copyCode()">Copy Script</button>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(title, code) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('scriptCode').innerText = code;
+      document.getElementById('copyBtn').innerText = 'Copy Script';
+      document.getElementById('modalBg').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBg').style.display = 'none';
+    }
+
+    function copyCode() {
+      const code = document.getElementById('scriptCode').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        document.getElementById('copyBtn').innerText = 'Copied!';
+      });
+    }
+
+    function filterScripts() {
+      const query = document.getElementById('searchBar').value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        const title = card.getAttribute('data-title');
+        card.style.display = title.includes(query) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
